@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Card, Avatar } from '../components/ui';
+import { Button, Card } from '../components/ui';
 import { GradeBadgeRow, GradeDisplay } from '../components/ui/GradeBadge';
 import { RankDisplay, ScoreDisplay, StreakBadge } from '../components/ui/RankDisplay';
 import { PillarIcon, ChevronDownIcon, ScienceIcon, ChartIcon, UserIcon } from '../components/icons/PillarIcons';
@@ -205,49 +205,43 @@ const Rankings = ({ isDemo = false }) => {
             >
               {/* Main Row */}
               <div
-                className="px-4 py-5 cursor-pointer hover:bg-white/[0.02] transition-colors"
+                className="px-4 py-4 cursor-pointer hover:bg-white/[0.02] transition-colors"
                 onClick={() => setExpandedUser(expanded ? null : user.id)}
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <RankDisplay
                     rank={rank}
                     previousRank={sortCategory === 'overall' ? user.previousRank : undefined}
                     showChange={sortCategory === 'overall'}
+                    size="sm"
                   />
 
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <Avatar
-                      initials={user.avatar}
-                      size="md"
-                      isCurrentUser={user.isCurrentUser}
-                    />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`font-semibold truncate ${
-                            user.isCurrentUser ? 'text-amber-500' : 'text-white'
-                          }`}
-                        >
-                          {user.name}
-                        </span>
-                        <StreakBadge weeks={user.streak} />
-                      </div>
-                      <GradeBadgeRow
-                        pillars={user.pillars}
-                        highlightedPillar={sortCategory !== 'overall' ? sortCategory : undefined}
-                        size="md"
-                        className="mt-2"
-                      />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span
+                        className={`font-semibold ${
+                          user.isCurrentUser ? 'text-amber-500' : 'text-white'
+                        }`}
+                      >
+                        {user.name === 'You' ? 'You' : `${user.name.split(' ')[0]} ${user.name.split(' ')[1]?.[0] || ''}.`}
+                      </span>
+                      <StreakBadge weeks={user.streak} />
                     </div>
+                    <GradeBadgeRow
+                      pillars={user.pillars}
+                      highlightedPillar={sortCategory !== 'overall' ? sortCategory : undefined}
+                      size="lg"
+                    />
                   </div>
 
                   <ScoreDisplay
                     score={score}
                     label={rankingType === 'power' ? 'PWR' : 'WK'}
+                    size="sm"
                   />
 
                   <ChevronDownIcon
-                    size={20}
+                    size={18}
                     className={`text-zinc-600 transition-transform ${expanded ? 'rotate-180' : ''}`}
                   />
                 </div>

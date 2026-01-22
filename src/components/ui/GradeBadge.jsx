@@ -85,8 +85,14 @@ export const GradeBadgeRow = ({
   showLabels = false,
   className = '',
 }) => {
+  const gapSizes = {
+    sm: 'gap-1',
+    md: 'gap-1.5',
+    lg: 'gap-2',
+  };
+
   return (
-    <div className={`flex flex-wrap gap-1.5 ${className}`}>
+    <div className={`flex flex-wrap ${gapSizes[size] || 'gap-1.5'} ${className}`}>
       {pillarOrder.map((key) => {
         const data = pillars[key];
         if (!data) return null;
