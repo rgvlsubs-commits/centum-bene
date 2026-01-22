@@ -32,17 +32,13 @@ export const RankDisplay = ({
     },
   };
 
-  const isTopRank = rank <= 3;
-
   return (
     <div className={`flex items-baseline gap-1 ${className}`}>
       <span
         className={`
-          font-black tabular-nums tracking-tight
+          font-black tabular-nums tracking-tight text-white
           ${sizes[size].rank}
-          ${isTopRank ? 'rank-number-top' : 'text-white'}
         `}
-        style={!isTopRank ? { textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)' } : {}}
       >
         {String(rank).padStart(2, '0')}
       </span>
@@ -69,7 +65,7 @@ export const ScoreDisplay = ({
 
   return (
     <div className={`text-right ${className}`}>
-      <div className={`font-bold text-white tabular-nums ${sizes[size]}`}>
+      <div className={`font-bold text-amber-500 tabular-nums ${sizes[size]}`}>
         {score}
       </div>
       {label && (

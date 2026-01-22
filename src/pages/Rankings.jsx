@@ -187,8 +187,8 @@ const Rankings = ({ isDemo = false }) => {
       </header>
 
       {/* Rankings List */}
-      <div className="divide-y divide-white/5">
-        {sortedRankings.map((user) => {
+      <div className="divide-y divide-zinc-800">
+        {sortedRankings.map((user, index) => {
           const score = rankingType === 'power' ? user.powerScore : user.weeklyScore;
           const rank =
             sortCategory === 'overall'
@@ -197,11 +197,12 @@ const Rankings = ({ isDemo = false }) => {
                 : user.weeklyRank
               : user.displayRank;
           const expanded = expandedUser === user.id;
+          const isOddRow = index % 2 === 1;
 
           return (
             <div
               key={user.id}
-              className={`${user.isCurrentUser ? 'current-user-card bg-amber-500/5' : ''}`}
+              className={`${user.isCurrentUser ? 'current-user-card bg-amber-500/5' : isOddRow ? 'bg-white/[0.02]' : ''}`}
             >
               {/* Main Row */}
               <div
