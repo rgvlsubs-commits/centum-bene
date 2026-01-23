@@ -114,13 +114,16 @@ const HowScoringWorks = () => {
                 <span className="font-semibold text-white">Sleep</span>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed mb-2">
-                <span className="text-zinc-300">Consistency beats duration</span>. A 2024 study of 60,000 people found
-                irregular sleep patterns increased mortality more than short sleep alone.
+                <span className="text-zinc-300">Consistency beats any "optimal" bedtime</span>. A 2024 study of 60,000 people found
+                irregular sleep patterns increased mortality more than short sleep alone. Someone who consistently sleeps
+                midnight-8am is healthier than an erratic 10pm sleeper.
               </p>
               <div className="text-xs text-zinc-500 space-y-1">
-                <div>• <span className="text-zinc-400">Bedtime consistency</span> — same time each night</div>
-                <div>• <span className="text-zinc-400">Duration</span> — 7-8 hours optimal</div>
-                <div>• <span className="text-zinc-400">Meal timing</span> — eating 3+ hours before bed</div>
+                <div>• <span className="text-zinc-400">You set your targets</span> — bedtime and wake time that work for you</div>
+                <div>• <span className="text-zinc-400">We score deviation</span> — how close you hit your targets each night</div>
+                <div>• <span className="text-zinc-400">Within 30 min</span> — full points</div>
+                <div>• <span className="text-zinc-400">1-2 hours off</span> — moderate deduction</div>
+                <div>• <span className="text-zinc-400">Meal timing</span> — eating 3+ hours before bed still matters</div>
               </div>
             </Card>
 

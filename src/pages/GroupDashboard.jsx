@@ -8,6 +8,40 @@ const GroupDashboard = () => {
   const { group, user, startTracking, logout } = useApp();
   const [selectedDate, setSelectedDate] = useState(getNextMonday());
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [bedtimeTarget, setBedtimeTarget] = useState('10:30pm');
+  const [wakeTarget, setWakeTarget] = useState('6:30am');
+
+  const bedtimeOptions = [
+    '9:00pm', '9:30pm', '10:00pm', '10:30pm', '11:00pm',
+    '11:30pm', '12:00am', '12:30am', '1:00am'
+  ];
+
+  const wakeOptions = [
+    '5:00am', '5:30am', '6:00am', '6:30am', '7:00am',
+    '7:30am', '8:00am', '8:30am', '9:00am'
+  ];
+
+  // Calculate sleep duration from targets
+  function calculateSleepDuration(bedtime, wake) {
+    const bedHour = parseTime(bedtime);
+    const wakeHour = parseTime(wake);
+    let duration = wakeHour - bedHour;
+    if (duration <= 0) duration += 24; // Handle crossing midnight
+    const hours = Math.floor(duration);
+    const mins = (duration - hours) * 60;
+    return mins > 0 ? `${hours}.5` : `${hours}`;
+  }
+
+  function parseTime(timeStr) {
+    const match = timeStr.match(/(\d+):(\d+)(am|pm)/);
+    if (!match) return 0;
+    let hour = parseInt(match[1]);
+    const min = parseInt(match[2]);
+    const period = match[3];
+    if (period === 'pm' && hour !== 12) hour += 12;
+    if (period === 'am' && hour === 12) hour = 0;
+    return hour + min / 60;
+  }
 
   // Get the next Monday from today
   function getNextMonday() {
@@ -38,7 +72,7 @@ const GroupDashboard = () => {
   }
 
   const handleStartTracking = async () => {
-    await startTracking(selectedDate);
+    await startTracking(selectedDate, { bedtimeTarget, wakeTarget });
     navigate('/rankings');
   };
 
@@ -134,6 +168,71 @@ const GroupDashboard = () => {
             </div>
           )}
         </Card>
+
+        {/* Sleep Targets Section */}
+        <div className="mb-6">
+          <h2 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-3">
+            Set Your Sleep Targets
+          </h2>
+
+          <Card className="p-5">
+            <p className="text-zinc-300 text-sm mb-4">
+              Sleep consistency matters more than hitting a "perfect" bedtime. Set your
+              personal targets and we'll score based on how consistently you hit them.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              {/* Bedtime Target */}
+              <div>
+                <label className="block text-xs text-zinc-500 uppercase tracking-wider mb-2">
+                  Target Bedtime
+                </label>
+                <select
+                  value={bedtimeTarget}
+                  onChange={(e) => setBedtimeTarget(e.target.value)}
+                  className="w-full bg-dark-800 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-amber-500 appearance-none cursor-pointer"
+                >
+                  {bedtimeOptions.map((time) => (
+                    <option key={time} value={time}>{time}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Wake Target */}
+              <div>
+                <label className="block text-xs text-zinc-500 uppercase tracking-wider mb-2">
+                  Target Wake Time
+                </label>
+                <select
+                  value={wakeTarget}
+                  onChange={(e) => setWakeTarget(e.target.value)}
+                  className="w-full bg-dark-800 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-amber-500 appearance-none cursor-pointer"
+                >
+                  {wakeOptions.map((time) => (
+                    <option key={time} value={time}>{time}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Sleep Duration Display */}
+            <div className="bg-dark-800/50 rounded-lg p-3 text-center">
+              <div className="text-zinc-500 text-xs uppercase tracking-wider mb-1">
+                Sleep Duration
+              </div>
+              <div className="text-2xl font-bold text-amber-500">
+                {calculateSleepDuration(bedtimeTarget, wakeTarget)} hours
+              </div>
+              <div className="text-zinc-500 text-xs mt-1">
+                {parseFloat(calculateSleepDuration(bedtimeTarget, wakeTarget)) >= 7 && parseFloat(calculateSleepDuration(bedtimeTarget, wakeTarget)) <= 8.5
+                  ? '✓ Optimal range (7-8.5 hours)'
+                  : parseFloat(calculateSleepDuration(bedtimeTarget, wakeTarget)) < 7
+                    ? 'Consider adding more sleep time'
+                    : 'Consider slightly less sleep time'}
+              </div>
+            </div>
+          </Card>
+        </div>
 
         {/* Start Tracking Section */}
         <div className="mb-6">
