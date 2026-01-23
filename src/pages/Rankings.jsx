@@ -60,21 +60,30 @@ const Rankings = ({ isDemo = false }) => {
           </p>
         </div>
 
-        {/* Science Button */}
-        <div className="px-4 pb-3">
+        {/* Science & Scoring Buttons */}
+        <div className="px-4 pb-3 flex gap-2">
           <Card
             hover
             onClick={() => navigate('/science')}
-            className="p-3"
+            className="p-3 flex-1"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500">
-                  <ScienceIcon size={18} />
-                </div>
-                <span className="font-medium text-white">The Science</span>
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500">
+                <ScienceIcon size={16} />
               </div>
-              <span className="text-zinc-600">→</span>
+              <span className="font-medium text-white text-sm">The Science</span>
+            </div>
+          </Card>
+          <Card
+            hover
+            onClick={() => navigate('/how-scoring-works')}
+            className="p-3 flex-1"
+          >
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-500 font-bold text-xs">
+                ?
+              </div>
+              <span className="font-medium text-white text-sm">Scoring</span>
             </div>
           </Card>
         </div>

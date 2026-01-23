@@ -93,8 +93,8 @@ const CreateGroup = () => {
         </Card>
 
         <div className="space-y-3">
-          <Button fullWidth onClick={() => navigate('/rankings')}>
-            Go to Rankings
+          <Button fullWidth onClick={() => navigate('/group')}>
+            Set Up Tracking
           </Button>
           <Button
             variant="secondary"

@@ -22,7 +22,7 @@ const JoinGroup = () => {
     setError('');
     try {
       await joinGroup(code);
-      navigate('/rankings');
+      navigate('/group');
     } catch (err) {
       setError('Invalid group code');
     }

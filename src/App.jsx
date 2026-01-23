@@ -22,6 +22,8 @@ import DailyCheckIn from './pages/DailyCheckIn'
 import WeeklyCheckIn from './pages/WeeklyCheckIn'
 import CreateGroup from './pages/CreateGroup'
 import JoinGroup from './pages/JoinGroup'
+import GroupDashboard from './pages/GroupDashboard'
+import HowScoringWorks from './pages/HowScoringWorks'
 import Science from './pages/Science'
 import Trends from './pages/Trends'
 import MyTrends from './pages/MyTrends'
@@ -47,7 +49,7 @@ const ProtectedRoute = ({ children }) => {
 
 // Public Route wrapper (redirect to app if already logged in)
 const PublicRoute = ({ children }) => {
-  const { isAuthenticated, hasGroup, isLoading } = useApp()
+  const { isAuthenticated, hasGroup, isTracking, isLoading } = useApp()
 
   if (isLoading) {
     return (
@@ -62,7 +64,11 @@ const PublicRoute = ({ children }) => {
     if (!hasGroup) {
       return <Navigate to="/create-group" replace />
     }
-    // If authenticated with group, go to rankings
+    // If authenticated with group but not tracking, go to group dashboard
+    if (!isTracking) {
+      return <Navigate to="/group" replace />
+    }
+    // If authenticated with group and tracking, go to rankings
     return <Navigate to="/rankings" replace />
   }
 
@@ -174,6 +180,18 @@ function App() {
               <JoinGroup />
             </ProtectedRoute>
           }
+        />
+        <Route
+          path="/group"
+          element={
+            <ProtectedRoute>
+              <GroupDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/how-scoring-works"
+          element={<HowScoringWorks />}
         />
         <Route
           path="/trends"

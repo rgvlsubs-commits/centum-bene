@@ -5,6 +5,7 @@ const AppContext = createContext(null);
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [group, setGroup] = useState(null);
+  const [trackingStartDate, setTrackingStartDate] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Check for existing session on mount
@@ -12,12 +13,16 @@ export const AppProvider = ({ children }) => {
     // TODO: Replace with Supabase auth check
     const storedUser = localStorage.getItem('longevity_user');
     const storedGroup = localStorage.getItem('longevity_group');
+    const storedTrackingStart = localStorage.getItem('longevity_tracking_start');
 
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
     if (storedGroup) {
       setGroup(JSON.parse(storedGroup));
+    }
+    if (storedTrackingStart) {
+      setTrackingStartDate(storedTrackingStart);
     }
     setIsLoading(false);
   }, []);
@@ -51,8 +56,22 @@ export const AppProvider = ({ children }) => {
   const logout = async () => {
     setUser(null);
     setGroup(null);
+    setTrackingStartDate(null);
     localStorage.removeItem('longevity_user');
     localStorage.removeItem('longevity_group');
+    localStorage.removeItem('longevity_tracking_start');
+  };
+
+  const startTracking = async (startDate) => {
+    setTrackingStartDate(startDate);
+    localStorage.setItem('longevity_tracking_start', startDate);
+
+    // Update user with tracking start date
+    const updatedUser = { ...user, trackingStartDate: startDate };
+    setUser(updatedUser);
+    localStorage.setItem('longevity_user', JSON.stringify(updatedUser));
+
+    return startDate;
   };
 
   const createGroup = async (groupName) => {
@@ -92,14 +111,17 @@ export const AppProvider = ({ children }) => {
   const value = {
     user,
     group,
+    trackingStartDate,
     isLoading,
     isAuthenticated: !!user,
     hasGroup: !!group,
+    isTracking: !!trackingStartDate,
     login,
     signup,
     logout,
     createGroup,
     joinGroup,
+    startTracking,
   };
 
   return (
