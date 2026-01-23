@@ -133,13 +133,14 @@ const HowScoringWorks = () => {
                 <span className="font-semibold text-white">Diet</span>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed mb-2">
-                Mediterranean principles: <span className="text-zinc-300">vegetables, quality protein, minimal processed foods</span>.
-                We don't count calories or macros—just the patterns that matter.
+                Simple self-assessment based on <span className="text-zinc-300">whole foods, home cooking, and low carb/sugar</span>.
+                We don't count calories or macros—just your honest reflection on how you ate.
               </p>
               <div className="text-xs text-zinc-500 space-y-1">
-                <div>• <span className="text-zinc-400">Vegetable frequency</span> — meals with vegetables</div>
-                <div>• <span className="text-zinc-400">Processed food avoidance</span> — packaged, fast food</div>
-                <div>• <span className="text-zinc-400">Protein quality</span> — fish & legumes score higher</div>
+                <div>• <span className="text-zinc-400">Clean eating</span> — whole foods, home-cooked, low carb/sugar</div>
+                <div>• <span className="text-zinc-400">Mostly good</span> — generally healthy with some indulgences</div>
+                <div>• <span className="text-zinc-400">Mixed / Mostly convenient</span> — fast food, packaged, high carb/sugar</div>
+                <div>• <span className="text-zinc-400">Protein quality</span> — fish & legumes score higher than red meat</div>
               </div>
             </Card>
 

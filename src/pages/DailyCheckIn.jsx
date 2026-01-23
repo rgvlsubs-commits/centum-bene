@@ -16,7 +16,7 @@ const DailyCheckIn = ({ isDemo = false }) => {
   const [otherText, setOtherText] = useState('');
   const [showOtherInput, setShowOtherInput] = useState(false);
 
-  const totalSteps = 10;
+  const totalSteps = 9;
   const currentActivity = selectedActivities[currentDetailIndex];
 
   const currentPhase = step === 0 ? 'activities' : step === 1 ? 'details' : 'questions';
@@ -132,7 +132,10 @@ const DailyCheckIn = ({ isDemo = false }) => {
                 onClick={() => onSelect(opt.value)}
                 className="py-4 px-5 text-left"
               >
-                <span className="font-medium">{opt.label}</span>
+                <div className="font-medium">{opt.label}</div>
+                {opt.desc && (
+                  <div className="text-xs text-zinc-500 mt-1">{opt.desc}</div>
+                )}
               </Card>
             ))}
           </div>
@@ -427,15 +430,15 @@ const DailyCheckIn = ({ isDemo = false }) => {
     return (
       <SimpleQuestion
         pillar="DIET"
-        question="Meals with vegetables yesterday?"
+        question="How would you rate your eating yesterday?"
         options={[
-          { value: '0', label: '0' },
-          { value: '1', label: '1' },
-          { value: '2', label: '2' },
-          { value: '3+', label: '3+' },
+          { value: 'clean', label: 'Clean eating', desc: 'Whole foods, home-cooked, low carb/sugar' },
+          { value: 'mostly_good', label: 'Mostly good', desc: 'Some indulgences but generally healthy' },
+          { value: 'mixed', label: 'Mixed', desc: 'Some good choices, some not so good' },
+          { value: 'poor', label: 'Mostly convenient', desc: 'Fast food, packaged meals, high carb/sugar' },
         ]}
         onSelect={(val) => {
-          setAnswers((a) => ({ ...a, veggies: val }));
+          setAnswers((a) => ({ ...a, dietQuality: val }));
           setStep(6);
         }}
       />
@@ -443,26 +446,6 @@ const DailyCheckIn = ({ isDemo = false }) => {
   }
 
   if (step === 6) {
-    return (
-      <SimpleQuestion
-        pillar="DIET"
-        question="Ultra-processed foods yesterday?"
-        subtitle="Packaged snacks, fast food, sugary drinks"
-        options={[
-          { value: '0', label: '0' },
-          { value: '1', label: '1' },
-          { value: '2', label: '2' },
-          { value: '3+', label: '3+' },
-        ]}
-        onSelect={(val) => {
-          setAnswers((a) => ({ ...a, processed: val }));
-          setStep(7);
-        }}
-      />
-    );
-  }
-
-  if (step === 7) {
     return (
       <SimpleQuestion
         pillar="DIET"
@@ -477,13 +460,13 @@ const DailyCheckIn = ({ isDemo = false }) => {
         ]}
         onSelect={(val) => {
           setAnswers((a) => ({ ...a, protein: val }));
-          setStep(8);
+          setStep(7);
         }}
       />
     );
   }
 
-  if (step === 8) {
+  if (step === 7) {
     return (
       <SimpleQuestion
         pillar="SUPPLEMENTS"
@@ -494,13 +477,13 @@ const DailyCheckIn = ({ isDemo = false }) => {
         ]}
         onSelect={(val) => {
           setAnswers((a) => ({ ...a, supplements: val }));
-          setStep(9);
+          setStep(8);
         }}
       />
     );
   }
 
-  if (step === 9) {
+  if (step === 8) {
     return (
       <SimpleQuestion
         pillar="ALCOHOL"
